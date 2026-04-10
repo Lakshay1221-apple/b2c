@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Tiki Topple Demo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <div id="lobby">
+      <h1>Tiki Topple</h1>
+      <p class="subtitle">Feature Enhancements Test Client</p>
+      <button id="joinBtn">Join Queue</button>
+      <p id="lobbyStatus"></p>
+    </div>
+    
+    <div id="game" class="hidden glass-panel">
+      <div class="header">
+        <div id="gameInfo">
+          <h2>Room: <span id="roomIdVal"></span></h2>
+          <p id="turnStatus">Turn: <span id="turnVal"></span></p>
+          <div id="timerContainer" style="width: 100%; height: 5px; background: rgba(255,255,255,0.2); border-radius: 5px; margin-top: 10px; overflow:hidden;">
+            <div id="timerBar" style="height: 100%; width: 100%; background: var(--secondary); transition: width 0.05s linear;"></div>
+          </div>
+          <p class="small" style="margin-top:10px;">My ID: <span id="myIdVal"></span></p>
+        </div>
+      </div>
+
+      <div class="game-content">
+        <div id="boardContainer">
+          <h3>Token Stack <small>(Top to Bottom)</small></h3>
+          <div id="stackContainer"></div>
+        </div>
+
+        <div id="controls">
+          <h3>Actions</h3>
+          <div class="control-group box">
+            <h4>Move Top Tokens</h4>
+            <div class="btn-group">
+              <button onclick="makeMove(1)" onmouseover="previewMove(1)" onmouseout="clearPreview()">Move 1</button>
+              <button onclick="makeMove(2)" onmouseover="previewMove(2)" onmouseout="clearPreview()">Move 2</button>
+              <button onclick="makeMove(3)" onmouseover="previewMove(3)" onmouseout="clearPreview()">Move 3</button>
+            </div>
+            <p class="hint">Moves selected top tokens forward 1 space.</p>
+          </div>
+          <div class="control-group box">
+            <h4>Reorder Stack Elements</h4>
+            <div class="input-row">
+              <input type="text" id="reorderInput" placeholder="ex: 1,0 or 2,0,1" onkeyup="previewReorder()" onchange="previewReorder()"/>
+              <button onclick="makeReorder()" onmouseout="clearPreview()">Apply</button>
+            </div>
+            <p class="hint">Comma-separated target index positions of top tokens.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
